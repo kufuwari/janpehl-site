@@ -35,7 +35,7 @@ STAGING_HTACCESS = """
 # Test site: password and no search engines
 AuthType Basic
 AuthName "janpehl.de Testseite"
-AuthUserFile /home/pehloid/staging.htpasswd
+AuthUserFile /var/www/virtual/pehloid/staging.htpasswd
 Require valid-user
 
 <IfModule mod_headers.c>
