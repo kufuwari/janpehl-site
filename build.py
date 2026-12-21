@@ -6,6 +6,9 @@ static/ next to it and checks that no placeholder or internal link is broken.
 
 Run:  python3 build.py        (needs only Python 3.9+, no packages)
       python3 build.py --strict   also fails on open [PLACEHOLDER] text (used before deploy)
+      python3 build.py --soon     "coming soon" site: start page from pages/_coming-soon.html,
+                                  plus Impressum, Datenschutz and 404, no menu
+      python3 build.py --staging  test site: password protected, hidden from search engines
 Look: python3 -m http.server -d dist 8000   then open http://localhost:8000
 """
 
@@ -22,6 +25,23 @@ STATIC = ROOT / "static"
 TEMPLATE = ROOT / "templates" / "base.html"
 DIST = ROOT / "dist"
 SITE_URL = "https://janpehl.de"
+SOON = "--soon" in sys.argv
+STAGING = "--staging" in sys.argv
+SOON_PAGES = {"impressum", "datenschutz", "404"}
+
+# Added to .htaccess on the test site. The password file is created once on
+# Uberspace with:  htpasswd -c ~/staging.htpasswd jan
+STAGING_HTACCESS = """
+# Test site: password and no search engines
+AuthType Basic
+AuthName "janpehl.de Testseite"
+AuthUserFile /home/pehloid/staging.htpasswd
+Require valid-user
+
+<IfModule mod_headers.c>
+  Header set X-Robots-Tag "noindex, nofollow"
+</IfModule>
+"""
 
 # Main menu: (key, label, url, subtitle in the phone menu)
 NAV = [
@@ -75,6 +95,8 @@ def out_path(page: Path) -> tuple[Path, str]:
 
 
 def nav_html(current: str) -> tuple[str, str, str]:
+    if SOON:
+        return "", "", ""
     tabs, tiles, label = [], [], "Menü"
     for key, text, url, sub in NAV:
         on = key == current
@@ -121,16 +143,21 @@ def main() -> None:
 
     template = TEMPLATE.read_text(encoding="utf-8")
     built, urls = {}, []
-    for page in sorted(PAGES.glob("*.html")):
+    pages = [p for p in sorted(PAGES.glob("*.html")) if not p.name.startswith("_")]
+    if SOON:
+        pages = [p for p in pages if p.stem in SOON_PAGES] + [PAGES / "_coming-soon.html"]
+    for page in pages:
         meta, body = read_page(page)
         target, url = out_path(page)
+        if page.name == "_coming-soon.html":
+            target, url = DIST / "index.html", "/"
         tabs, tiles, label = nav_html(meta.get("nav", ""))
         title = meta["title"]
         html = render(template, {
-            "page_title": "jan pehl" if page.stem == "index" else f"{title} · jan pehl",
+            "page_title": "jan pehl" if url == "/" else f"{title} · jan pehl",
             "description": escape(meta["description"]),
             "canonical": SITE_URL + url,
-            "body_class": meta.get("class", ""),
+            "body_class": (meta.get("class", "") + (" soon" if SOON else "")).strip(),
             "logo": logo(48, 14, 44, "logo"),
             "logo_small": logo(20, 38, 58, "logo"),
             "nav_tabs": tabs,
@@ -143,6 +170,11 @@ def main() -> None:
         built[target] = html
         if page.stem != "404":
             urls.append(url)
+
+    if STAGING:
+        (DIST / ".htaccess").write_text(
+            (DIST / ".htaccess").read_text(encoding="utf-8") + STAGING_HTACCESS, encoding="utf-8")
+        (DIST / "robots.txt").write_text("User-agent: *\nDisallow: /\n", encoding="utf-8")
 
     today = date.today().isoformat()
     sitemap = ['<?xml version="1.0" encoding="UTF-8"?>',
@@ -161,7 +193,8 @@ def main() -> None:
         print("ERROR", p)
     if problems:
         sys.exit(1)
-    print(f"Built {len(built)} pages into {DIST.relative_to(ROOT)}/")
+    mode = ("coming soon" if SOON else "full") + (", staging" if STAGING else "")
+    print(f"Built {len(built)} pages ({mode}) into {DIST.relative_to(ROOT)}/")
 
 
 if __name__ == "__main__":

@@ -144,3 +144,15 @@ main { padding: 40px 0 64px; min-height: 60vh; }
 /* Card titles stay sans even when they are h2 (Lightweaver: heading style for cards) */
 h2.lw-card__title, h3.lw-card__title { font-family: var(--font-sans); font-weight: 600; }
 .page-h1 + .contact { margin-top: 24px; }
+
+/* Coming-soon mode: no menu, one calm box */
+.soon .site-menubtn, .soon .site-nav { display: none; }
+.soon-box { max-width: 40rem; padding: 24px 0 40px; }
+.soon-box h1 { margin: 0 0 16px; font-size: 34px; line-height: 40px; letter-spacing: -0.015em; }
+@media (min-width: 700px) { .soon-box { padding: 72px 0 96px; } .soon-box h1 { font-size: 48px; line-height: 54px; } }
+
+/* Project cards: role and result */
+.facts-list { margin: 4px 0 0; padding-top: 12px; border-top: 1px solid var(--line); display: grid; gap: 2px 0; font-size: 14px; line-height: 20px; }
+.facts-list dt { font-weight: 600; color: var(--ink); }
+.facts-list dd { margin: 0 0 8px; color: var(--ink-muted); }
+.contact h1 { margin: 0 0 16px; color: var(--ink); }

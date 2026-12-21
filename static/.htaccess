@@ -1,8 +1,10 @@
 # Every other host (www.janpehl.de, janpehl.com, www.janpehl.com) goes to https://janpehl.de.
+# staging.janpehl.de and *.uber.space are left alone (test site, Uberspace's own address).
 # HTTP -> HTTPS is already done by Uberspace's front proxy.
 RewriteEngine On
 RewriteCond %{HTTP_HOST} !^janpehl\.de$ [NC]
 RewriteCond %{HTTP_HOST} !\.uber\.space$ [NC]
+RewriteCond %{HTTP_HOST} !^staging\.janpehl\.de$ [NC]
 RewriteRule ^ https://janpehl.de%{REQUEST_URI} [R=301,L]
 
 ErrorDocument 404 /404.html
