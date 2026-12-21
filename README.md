@@ -10,13 +10,38 @@ build script, styled with the Lightweaver design system, hosted on Uberspace.
 3. Jan reviews and merges.
 4. The workflow uploads `dist/` to Uberspace with rsync. A minute later it is live.
 
+## Live site and test site
+
+| | Address | Gets |
+|---|---|---|
+| Test site | https://pehloid.uber.space | always the full site, password protected, not in search engines |
+| Live site | https://janpehl.de | the "coming soon" page, until the repo variable `SITE_LIVE` is `true` |
+
+Both are updated on every merge to `main`. To go live: repo Settings > Secrets and
+variables > Actions > Variables > `SITE_LIVE` = `true`, then Actions > Build and deploy >
+Run workflow. To go back to "coming soon", set it to `false` and run it again.
+
+The live build refuses open `[PLACEHOLDER]` text, the test build doesn't, so drafts can be
+looked at on the test site.
+
+One-time setup on Uberspace (SSH into the asteroid):
+
+```
+rm /var/www/virtual/pehloid/pehloid.uber.space     # removes only the link to html/
+mkdir /var/www/virtual/pehloid/pehloid.uber.space
+htpasswd -c ~/staging.htpasswd jan                 # asks for the test site password
+```
+
+The deploy refuses to upload the test site while that folder is still a link,
+because it would overwrite the live site.
+
 ## Folders
 
 ```
 pages/        one file per page: settings, a --- line, then the HTML
 templates/    base.html: head, header, menu, footer shared by all pages
 static/       copied as-is: css/, fonts/, img/, lightweaver/, .htaccess
-build.py      builds everything into dist/
+build.py      builds everything into dist/ (--soon, --staging, --strict)
 scripts/      sync_lightweaver.sh
 ```
 

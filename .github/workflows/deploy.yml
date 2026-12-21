@@ -1,7 +1,10 @@
 name: Build and deploy
 
 # Pull requests: build and check only.
-# Push to main (= merged PR): build, check and upload to Uberspace.
+# Push to main (= merged PR):
+#   - test site  https://pehloid.uber.space  always gets the full site (password protected)
+#   - live site  https://janpehl.de          gets the full site only when the repo variable
+#                                            SITE_LIVE is "true", otherwise the coming-soon page
 on:
   pull_request:
   push:
@@ -12,6 +15,9 @@ concurrency:
   group: deploy-${{ github.ref }}
   cancel-in-progress: false
 
+env:
+  LIVE_MODE: ${{ vars.SITE_LIVE == 'true' && ' ' || '--soon' }}
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -20,12 +26,18 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Build site (fails on broken links; on main also on open placeholders)
-        run: python3 build.py ${{ github.event_name == 'pull_request' && ' ' || '--strict' }}
+      - name: Build test site (full, may still have placeholders)
+        run: |
+          python3 build.py --staging
+          mv dist dist-staging
+      - name: Build live site (strict on main, full only if SITE_LIVE is true)
+        run: python3 build.py $LIVE_MODE ${{ github.event_name == 'pull_request' && ' ' || '--strict' }}
       - uses: actions/upload-artifact@v4
         with:
           name: site
-          path: dist/
+          path: |
+            dist/
+            dist-staging/
           include-hidden-files: true
           retention-days: 7
 
@@ -38,7 +50,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: site
-          path: dist/
+          path: .
       - name: Set up SSH
         env:
           SSH_KEY: ${{ secrets.UBERSPACE_SSH_KEY }}
@@ -59,16 +71,36 @@ jobs:
           fi
           cp /tmp/hostkey ~/.ssh/known_hosts
           echo "Host key verified: $FP"
-      - name: Upload to Uberspace
+      - name: Upload live site to janpehl.de
         env:
           HOST: ${{ secrets.UBERSPACE_HOST }}
           USER: ${{ secrets.UBERSPACE_USER }}
         run: |
-          rsync -rlvz --delete --checksum \
-            -e "ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes" \
+          rsync -rlvz --delete --checksum -e "ssh -i ~/.ssh/deploy_key" \
             dist/ "$USER@$HOST:/var/www/virtual/$USER/html/"
+      - name: Upload test site to pehloid.uber.space
+        env:
+          HOST: ${{ secrets.UBERSPACE_HOST }}
+          USER: ${{ secrets.UBERSPACE_USER }}
+        run: |
+          DIR="/var/www/virtual/$USER/$USER.uber.space"
+          # By default that folder is a link to html/ (the live site). Uploading
+          # into it would overwrite janpehl.de, so refuse until it is a real folder.
+          ssh -i ~/.ssh/deploy_key "$USER@$HOST" "test -d '$DIR' && test ! -L '$DIR'" || {
+            echo "::error::$DIR is missing or still a link to html/. See README, 'Test site'."
+            exit 1
+          }
+          rsync -rlvz --delete --checksum -e "ssh -i ~/.ssh/deploy_key" \
+            dist-staging/ "$USER@$HOST:$DIR/"
       - name: Smoke test
+        env:
+          USER: ${{ secrets.UBERSPACE_USER }}
         run: |
           sleep 5
           curl -fsS https://janpehl.de/ | grep -q '<title>jan pehl</title>'
-          echo "janpehl.de is live"
+          CODE="$(curl -s -o /dev/null -w '%{http_code}' "https://$USER.uber.space/")"
+          if [ "$CODE" != "401" ]; then
+            echo "::error::Test site answered $CODE instead of 401 (password missing?)"
+            exit 1
+          fi
+          echo "janpehl.de is up, test site is password protected"
