@@ -56,9 +56,9 @@ The script drops the Google Fonts import: the site self-hosts its fonts
 | `UBERSPACE_HOST` | server name, e.g. `xyz.uberspace.de` |
 | `UBERSPACE_USER` | `pehloid` |
 | `UBERSPACE_SSH_KEY` | private deploy key (whole file) |
-| `UBERSPACE_KNOWN_HOSTS` | output of `ssh-keyscan <UBERSPACE_HOST>` |
 
-The deploy job runs in the GitHub environment `production`.
+The deploy job runs in the GitHub environment `production`. The server's host key
+is not a secret: its fingerprint is pinned in the workflow (`HOST_FP`) and checked on every deploy.
 
 ## Domains
 

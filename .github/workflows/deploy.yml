@@ -42,12 +42,23 @@ jobs:
       - name: Set up SSH
         env:
           SSH_KEY: ${{ secrets.UBERSPACE_SSH_KEY }}
-          KNOWN_HOSTS: ${{ secrets.UBERSPACE_KNOWN_HOSTS }}
+          HOST: ${{ secrets.UBERSPACE_HOST }}
+          # ED25519 host key fingerprint of pehloid.uber.space, as Jan's own
+          # terminal showed it on first login (2026-12-21). If Uberspace ever
+          # changes the key, this step fails and prints the new fingerprint.
+          HOST_FP: "SHA256:WSO7TUp5/IovbnmQvY+HIA1mPwEhMvsZ3HGtVDesxU8"
         run: |
           install -m 700 -d ~/.ssh
           printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
           chmod 600 ~/.ssh/deploy_key
-          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          ssh-keyscan -t ed25519 "$HOST" 2>/dev/null > /tmp/hostkey
+          FP="$(ssh-keygen -lf /tmp/hostkey | awk '{print $2}')"
+          if [ "$FP" != "$HOST_FP" ]; then
+            echo "::error::Host key of $HOST is $FP, expected $HOST_FP. Not deploying."
+            exit 1
+          fi
+          cp /tmp/hostkey ~/.ssh/known_hosts
+          echo "Host key verified: $FP"
       - name: Upload to Uberspace
         env:
           HOST: ${{ secrets.UBERSPACE_HOST }}
