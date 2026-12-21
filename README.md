@@ -5,31 +5,32 @@ build script, styled with the Lightweaver design system, hosted on Uberspace.
 
 ## How changes go live
 
-1. Claude (or Jan) changes files on a branch and opens a pull request.
-2. GitHub builds the site and checks links (`Build and deploy` workflow).
-3. Jan reviews and merges.
-4. The workflow uploads `dist/` to Uberspace with rsync. A minute later it is live.
+1. Claude (or Jan) changes files on a branch and opens a pull request **into `staging`**.
+2. GitHub builds the site and checks links.
+3. Jan merges. A minute later the change is on the test site https://staging.janpehl.de
+   (password protected, not in search engines). Look at it on phone and desktop.
+4. When happy: open a pull request **from `staging` into `main`** and merge it.
+   A minute later it is on https://janpehl.de.
 
-## Live site and test site
+| | Address | Branch | Gets |
+|---|---|---|---|
+| Test site | https://staging.janpehl.de | `staging` | always the full site, may still have `[PLACEHOLDER]` text |
+| Live site | https://janpehl.de | `main` | the "coming soon" page until the repo variable `SITE_LIVE` is `true`, then the full site; refuses open placeholders |
 
-| | Address | Gets |
-|---|---|---|
-| Test site | https://pehloid.uber.space | always the full site, password protected, not in search engines |
-| Live site | https://janpehl.de | the "coming soon" page, until the repo variable `SITE_LIVE` is `true` |
+Going live with the full site: repo Settings > Secrets and variables > Actions > Variables >
+`SITE_LIVE` = `true`, then Actions > Build and deploy > Run workflow (branch `main`).
+Set it to `false` and run again to go back to "coming soon".
 
-Both are updated on every merge to `main`. To go live: repo Settings > Secrets and
-variables > Actions > Variables > `SITE_LIVE` = `true`, then Actions > Build and deploy >
-Run workflow. To go back to "coming soon", set it to `false` and run it again.
+## Test site: one-time setup
 
-The live build refuses open `[PLACEHOLDER]` text, the test build doesn't, so drafts can be
-looked at on the test site.
-
-One-time setup on Uberspace (SSH into the asteroid):
+At INWX, janpehl.de: `staging` A `185.139.158.62` and `staging` AAAA `2a0b:20c0:2000:62:be24:11ff:fe0d:9d92`.
+Then on Uberspace (SSH into the asteroid):
 
 ```
-rm /var/www/virtual/pehloid/pehloid.uber.space     # removes only the link to html/
-mkdir /var/www/virtual/pehloid/pehloid.uber.space
-htpasswd -c ~/staging.htpasswd jan                 # asks for the test site password
+uberspace web domain add staging.janpehl.de
+rm /var/www/virtual/pehloid/staging.janpehl.de      # removes only the link to html/
+mkdir /var/www/virtual/pehloid/staging.janpehl.de
+htpasswd -c ~/staging.htpasswd jan                  # asks for the test site password
 ```
 
 The deploy refuses to upload the test site while that folder is still a link,
@@ -87,6 +88,7 @@ is not a secret: its fingerprint is pinned in the workflow (`HOST_FP`) and check
 
 ## Domains
 
-All hosts share one document root. `.htaccess` sends every host other than
-`janpehl.de` (www, janpehl.com) to `https://janpehl.de` with a 301.
+janpehl.de, www and janpehl.com share one document root (`html/`). `.htaccess` sends every
+host other than `janpehl.de` (www, janpehl.com) to `https://janpehl.de` with a 301.
+`staging.janpehl.de` has its own folder and is left alone.
 Uberspace itself redirects HTTP to HTTPS.
