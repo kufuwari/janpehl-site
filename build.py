@@ -30,12 +30,13 @@ STAGING = "--staging" in sys.argv
 SOON_PAGES = {"impressum", "datenschutz", "404"}
 
 # Added to .htaccess on the test site. The password file is created once on
-# Uberspace with:  htpasswd -c ~/staging.htpasswd jan
+# Uberspace with:  htpasswd -c /var/www/virtual/pehloid/staging.htpasswd jan
+# (not in ~: Apache may not read the home folder, which gives a 500 after login)
 STAGING_HTACCESS = """
 # Test site: password and no search engines
 AuthType Basic
 AuthName "janpehl.de Testseite"
-AuthUserFile /home/pehloid/staging.htpasswd
+AuthUserFile /var/www/virtual/pehloid/staging.htpasswd
 Require valid-user
 
 <IfModule mod_headers.c>

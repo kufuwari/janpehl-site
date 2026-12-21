@@ -30,7 +30,7 @@ Then on Uberspace (SSH into the asteroid):
 uberspace web domain add staging.janpehl.de
 rm /var/www/virtual/pehloid/staging.janpehl.de      # removes only the link to html/
 mkdir /var/www/virtual/pehloid/staging.janpehl.de
-htpasswd -c ~/staging.htpasswd jan                  # asks for the test site password
+htpasswd -c /var/www/virtual/pehloid/staging.htpasswd jan   # asks for the test site password
 ```
 
 The deploy refuses to upload the test site while that folder is still a link,
