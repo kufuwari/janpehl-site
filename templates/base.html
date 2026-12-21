@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{page_title}}</title>
+<meta name="description" content="{{description}}">
+<link rel="canonical" href="{{canonical}}">
+<meta property="og:title" content="{{page_title}}">
+<meta property="og:description" content="{{description}}">
+<meta property="og:url" content="{{canonical}}">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<script>
+  (function () {
+    var m = window.matchMedia('(prefers-color-scheme: dark)');
+    function set() { document.documentElement.setAttribute('data-theme', m.matches ? 'dark' : 'light'); }
+    set();
+    if (m.addEventListener) m.addEventListener('change', set);
+  })();
+</script>
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/lightweaver/tokens.css">
+<link rel="stylesheet" href="/lightweaver/bundle.css">
+<link rel="stylesheet" href="/css/site.css">
+</head>
+<body class="{{body_class}}">
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+<div class="wrap">
+<header class="site-head">
+  <a class="brand" href="/" aria-label="jan pehl, Startseite">
+    {{logo}}
+    <span class="brand__name" aria-hidden="true"><span>jan</span><span>pehl</span></span>
+  </a>
+  <nav class="site-nav" aria-label="Hauptmenü">
+{{nav_tabs}}
+  </nav>
+  <button class="lw-areabtn site-menubtn" type="button" aria-haspopup="dialog" aria-controls="menu-sheet">
+    {{current_label}}
+    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
+  </button>
+</header>
+
+<main id="inhalt">
+{{content}}
+</main>
+
+<footer class="site-foot">
+  <span class="site-foot__brand">{{logo_small}}<span>jan pehl</span></span>
+  <span class="site-foot__links">Landshut · <a href="/impressum/">Impressum</a> · <a href="/datenschutz/">Datenschutz</a></span>
+</footer>
+</div>
+
+<div class="lw-scrim" id="menu-sheet" hidden>
+  <div class="lw-sheet" role="dialog" aria-modal="true" aria-labelledby="menu-title">
+    <div class="lw-sheet__top">
+      <button class="lw-btn lw-btn--ghost" type="button" data-lw-close>Menü schließen</button>
+    </div>
+    <h2 class="lw-sheet__title" id="menu-title">Seiten</h2>
+    <div class="lw-tiles">
+{{nav_tiles}}
+    </div>
+  </div>
+</div>
+
+<script src="/lightweaver/bundle.js"></script>
+<script>
+  (function () {
+    var scrim = document.getElementById('menu-sheet');
+    var btn = document.querySelector('.site-menubtn');
+    if (!scrim || !btn || !window.Lightweaver) return;
+    var sheet = window.Lightweaver.sheet(scrim);
+    btn.addEventListener('click', function () { sheet.open(); });
+  })();
+</script>
+</body>
+</html>

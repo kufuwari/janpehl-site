@@ -1,0 +1,146 @@
+/* janpehl.de: the personal layer on top of Lightweaver.
+   Colours and sizes come from /lightweaver/tokens.css. Don't hard-code colours here. */
+
+/* Fonts, self-hosted (no Google Fonts request, GDPR) */
+@font-face { font-family: 'Source Sans 3'; font-style: normal; font-weight: 300; font-display: swap; src: url('/fonts/source-sans-3-latin-300-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Source Sans 3'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/source-sans-3-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Source Sans 3'; font-style: normal; font-weight: 600; font-display: swap; src: url('/fonts/source-sans-3-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Source Serif 4'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/source-serif-4-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Source Serif 4'; font-style: normal; font-weight: 500; font-display: swap; src: url('/fonts/source-serif-4-latin-500-normal.woff2') format('woff2'); }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-sans); font-size: 16px; line-height: 24px; }
+a { color: var(--sky-ink); text-underline-offset: 3px; }
+a:hover { color: var(--ink); }
+:focus-visible { outline: 2px solid var(--sky-strong); outline-offset: 2px; }
+img, svg { max-width: 100%; }
+
+/* bundle.css sets display:flex on .lw-scrim, which beats the hidden attribute */
+.lw-scrim[hidden] { display: none; }
+
+.skip { position: absolute; left: -9999px; top: 8px; z-index: 30; background: var(--surface); padding: 8px 12px; border-radius: var(--radius-md); }
+.skip:focus { left: 8px; }
+
+.wrap { max-width: var(--content-max); margin: 0 auto; padding: 24px 20px 0; }
+@media (min-width: 700px) { .wrap { padding: 24px 32px 0; } }
+
+/* Logo: stroke ink, dot copper (dark mode swaps the token values) */
+.logo { display: block; flex: none; }
+.logo path { stroke: var(--ink); }
+.logo circle { fill: var(--copper-strong); }
+
+/* Header */
+.site-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+.brand { display: flex; align-items: center; gap: 8px; color: var(--ink); text-decoration: none; flex: none; }
+.brand__name { display: flex; flex-direction: column; font-family: var(--font-name); font-weight: 300; font-size: 24px; line-height: 0.92; letter-spacing: 0.03em; white-space: nowrap; }
+.site-nav { display: none; gap: 4px; }
+.site-nav .lw-tab { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+.site-nav .lw-tab[aria-current="page"] { background: var(--copper-fill); color: var(--copper-ink); }
+.site-menubtn { min-height: 44px; background: var(--copper-fill); color: var(--copper-ink); }
+@media (min-width: 700px) {
+  .site-nav { display: flex; }
+  .site-menubtn { display: none; }
+}
+.lw-sheet .lw-tile[aria-current="true"] { background: var(--copper-fill); color: var(--copper-ink); }
+.lw-sheet .lw-tile[aria-current="true"] small { color: var(--copper-ink); }
+.lw-sheet .lw-tile { min-height: 64px; }
+
+/* Typography */
+h1, h2 { font-family: var(--font-serif); font-weight: 400; }
+.page-h1 { margin: 0 0 12px; font-size: 32px; line-height: 38px; letter-spacing: -0.01em; }
+.lead { margin: 0 0 32px; font-size: 18px; line-height: 28px; color: var(--ink-muted); max-width: 60ch; }
+.section-h2 { margin: 0 0 16px; font-size: 26px; line-height: 32px; }
+.muted { color: var(--ink-muted); }
+.small { font-size: 13px; line-height: 18px; }
+.prose { max-width: 68ch; }
+.prose h2 { font-size: 22px; line-height: 28px; margin: 32px 0 8px; }
+.prose p, .prose ul { margin: 0 0 12px; }
+
+main { padding: 40px 0 64px; min-height: 60vh; }
+@media (min-width: 700px) { main { padding: 56px 0 72px; } .page-h1 { font-size: 40px; line-height: 46px; } }
+
+/* Buttons: copper is Jan's main button on the website */
+.btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
+.lw-btn { min-height: 44px; padding: 0 20px; }
+.btn-main { background: var(--copper-fill); border-color: var(--copper-fill); color: var(--copper-ink); }
+.btn-main:hover { background: var(--copper-fill); border-color: var(--copper-strong); color: var(--copper-ink); }
+
+/* Start: hero */
+.hero { display: flex; flex-wrap: wrap; align-items: center; gap: 40px 48px; padding-bottom: 56px; }
+.hero__text { flex: 999 1 480px; min-width: 0; }
+.eyebrow { margin: 0 0 12px; font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: 0.04em; color: var(--copper-ink); }
+.hero h1 { margin: 0 0 20px; font-size: 34px; line-height: 40px; letter-spacing: -0.015em; max-width: 22ch; }
+@media (min-width: 700px) { .hero h1 { font-size: 48px; line-height: 54px; } }
+.hero__fig { flex: 1 1 380px; min-width: 0; margin: 0; }
+.hero__fig figcaption { margin-top: 10px; font-size: 13px; line-height: 18px; color: var(--ink-muted); }
+
+/* Example dashboard */
+.demo { display: flex; flex-direction: column; gap: 14px; padding: 18px 20px 20px; box-shadow: 0 1px 2px rgba(28,32,38,.06), 0 8px 24px rgba(28,32,38,.06); }
+.demo__head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.demo__sep { width: 1px; height: 24px; background: var(--line); }
+.demo__title { font-family: var(--font-serif); font-size: 19px; line-height: 24px; }
+.demo__head .lw-badge { margin-left: auto; }
+.demo__tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); padding-bottom: 10px; }
+.demo__tabs .lw-tab { min-height: 32px; display: inline-flex; align-items: center; cursor: default; }
+.demo__tabs .lw-tab.is-on { background: var(--sky-fill); color: var(--sky-ink); }
+.demo__stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.demo__stats .lw-stat { padding: 12px; }
+.demo__stats .lw-stat__value { font-size: 28px; line-height: 32px; }
+.demo__bars { display: grid; gap: 10px; }
+
+/* Cards grid */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 16px; }
+.cards .lw-card { display: flex; flex-direction: column; gap: 10px; }
+.cards .lw-card p { margin: 0; color: var(--ink-muted); }
+.cards .lw-badge { align-self: flex-start; }
+.badge-copper { background: var(--copper-fill); color: var(--copper-ink); }
+.badge-petrol { background: var(--petrol-fill); color: var(--petrol-ink); }
+.badge-ochre { background: var(--ochre-fill); color: var(--ochre-ink); }
+.next-link { margin-top: 32px; }
+
+/* Lernlog */
+.skills { padding: 8px 24px; }
+.skill { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.skill:last-of-type { border-bottom: 0; }
+.skill__name { font-weight: 600; }
+
+/* Über mich */
+.split { display: flex; flex-wrap: wrap; gap: 32px; }
+.split > :first-child { flex: 2 1 420px; min-width: 0; }
+.split > :last-child { flex: 1 1 260px; min-width: 0; }
+.facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-content: start; }
+.facts .lw-stat { padding: 14px; }
+
+/* Kontakt: jeans band, white logo circle with signature */
+.contact { background: var(--jeans-bg); border-radius: var(--radius-lg); padding: 32px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 32px; }
+@media (min-width: 700px) { .contact { padding: 40px; } }
+/* The signature must sit on a light, calm ground, so the band stays light in dark mode too */
+[data-theme="dark"] .contact { --ink: #1c2026; --ink-muted: #5a616d; --bg: #f6f7f9; --jeans-bg: #dce5ef; --jeans-control: #6e7682; --copper-strong: #b85a2e; --sky-strong: #2e6aa8; color: var(--ink); }
+.contact { color: var(--ink); }
+.contact h2 { color: var(--ink); }
+.contact__text { flex: 1 1 320px; min-width: 0; }
+.contact__text p { max-width: 48ch; }
+.contact .btn-ink { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.contact .btn-ink:hover { background: var(--ink); color: var(--bg); opacity: .9; }
+.contact .btn-line { background: transparent; border-color: var(--jeans-control); color: var(--ink); }
+.seal { flex: none; display: flex; flex-direction: column; align-items: center; }
+.seal__circle { width: 160px; height: 160px; border-radius: 50%; background: #FFFFFF; display: grid; place-items: center; }
+.seal__circle .logo path { stroke: #1C2026; }
+.seal__circle .logo circle { fill: #B85A2E; }
+.seal__sig { display: block; height: 60px; width: auto; margin-top: -35px; margin-left: 74px; }
+.seal__sig path { stroke: var(--ink); }
+.seal__sig circle { fill: var(--copper-strong); }
+
+/* Footer */
+.site-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 20px 0 32px; border-top: 1px solid var(--line); font-size: 13px; line-height: 18px; color: var(--ink-muted); }
+.site-foot__brand { display: flex; align-items: center; gap: 8px; font-family: var(--font-name); font-size: 16px; letter-spacing: 0.03em; white-space: nowrap; color: var(--ink); }
+.site-foot a { color: var(--ink-muted); }
+.site-foot a:hover { color: var(--ink); }
+.site-foot__links a { display: inline-block; padding: 12px 0; }
+
+.placeholder { background: var(--warning-fill); color: var(--warning-ink); padding: 0 4px; border-radius: var(--radius-sm); }
+
+/* Card titles stay sans even when they are h2 (Lightweaver: heading style for cards) */
+h2.lw-card__title, h3.lw-card__title { font-family: var(--font-sans); font-weight: 600; }
+.page-h1 + .contact { margin-top: 24px; }

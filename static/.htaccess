@@ -1,0 +1,21 @@
+# Every other host (www.janpehl.de, janpehl.com, www.janpehl.com) goes to https://janpehl.de.
+# HTTP -> HTTPS is already done by Uberspace's front proxy.
+RewriteEngine On
+RewriteCond %{HTTP_HOST} !^janpehl\.de$ [NC]
+RewriteCond %{HTTP_HOST} !\.uber\.space$ [NC]
+RewriteRule ^ https://janpehl.de%{REQUEST_URI} [R=301,L]
+
+ErrorDocument 404 /404.html
+
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 month"
+  ExpiresByType text/css "access plus 1 day"
+  ExpiresByType application/javascript "access plus 1 day"
+</IfModule>

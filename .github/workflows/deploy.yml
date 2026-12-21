@@ -1,0 +1,63 @@
+name: Build and deploy
+
+# Pull requests: build and check only.
+# Push to main (= merged PR): build, check and upload to Uberspace.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build site (fails on broken links; on main also on open placeholders)
+        run: python3 build.py ${{ github.event_name == 'pull_request' && ' ' || '--strict' }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: dist/
+          include-hidden-files: true
+          retention-days: 7
+
+  deploy:
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: dist/
+      - name: Set up SSH
+        env:
+          SSH_KEY: ${{ secrets.UBERSPACE_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.UBERSPACE_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+      - name: Upload to Uberspace
+        env:
+          HOST: ${{ secrets.UBERSPACE_HOST }}
+          USER: ${{ secrets.UBERSPACE_USER }}
+        run: |
+          rsync -rlvz --delete --checksum \
+            -e "ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes" \
+            dist/ "$USER@$HOST:/var/www/virtual/$USER/html/"
+      - name: Smoke test
+        run: |
+          sleep 5
+          curl -fsS https://janpehl.de/ | grep -q '<title>jan pehl</title>'
+          echo "janpehl.de is live"

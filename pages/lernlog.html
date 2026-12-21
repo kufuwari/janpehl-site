@@ -1,0 +1,25 @@
+title: Lernlog
+nav: lernlog
+description: Was Jan Pehl gerade lernt: SQL, Python, APIs und Process Mining, mit Stand und Ziel bis Juni 2027.
+---
+<div class="split">
+  <div>
+    <h1 class="page-h1">Was ich gerade lerne</h1>
+    <p class="lead">Ich lerne öffentlich. Jede Woche ein Stück SQL, Python und APIs. Level 0 heißt „noch nicht“, 4 heißt „kann es anderen beibringen“.</p>
+  </div>
+  <div class="lw-card skills">
+    <div class="skill"><span class="skill__name">APIs und Systemintegration</span><span class="js-level" data-now="1" data-goal="3"></span></div>
+    <div class="skill"><span class="skill__name">SQL</span><span class="js-level" data-now="1.5" data-goal="3"></span></div>
+    <div class="skill"><span class="skill__name">Python</span><span class="js-level" data-now="1" data-goal="2"></span></div>
+    <div class="skill"><span class="skill__name">Process Mining</span><span class="js-level" data-now="0" data-goal="1"></span></div>
+    <p class="small muted">Kräftig: heute · hell: Ziel bis Juni 2027 · Stand: Dezember 2026</p>
+  </div>
+</div>
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('.js-level').forEach(function (el) {
+      var now = parseFloat(el.dataset.now), goal = parseFloat(el.dataset.goal);
+      window.Lightweaver.level(el, now, goal, { alt: true });
+    });
+  });
+</script>
