@@ -1,0 +1,121 @@
+title: Bauen, kaufen oder lassen?
+nav: projekte
+description: Ein Spickzettel für Produktentscheidungen: fünf Fragen, bevor aus einer Idee ein Feature wird, das man jahrelang pflegt.
+draft: true
+---
+<div class="lw-callout draft-note" role="note">
+  <span class="lw-callout__icon" aria-hidden="true">i</span>
+  <div class="lw-callout__text">
+    <p class="lw-callout__title">Entwurf, nur auf der Testseite</p>
+    <p>Punkte mit ＋ stehen nicht im Leitfaden von ThoughtSpot, sondern sind Vorschläge von Claude. Streich, was du nicht selbst vertreten würdest. Vor dem Veröffentlichen kommen die ＋ und dieser Hinweis weg.</p>
+  </div>
+</div>
+<h1 class="page-h1">Bauen, kaufen oder lassen?</h1>
+<p class="lead">Mit KI ist ein Feature schnell gebaut. Pflegen muss man es trotzdem jahrelang. Diese fünf Fragen helfen mir, vorher zu entscheiden.</p>
+
+<div class="prose">
+<h2>Fünf Fragen</h2>
+<p>Der Reihe nach durchgehen und beim ersten Nein anhalten.</p>
+</div>
+<ol class="steps">
+  <li class="lw-card">
+    <h3 class="lw-card__title">＋ Gibt es das Problem wirklich?</h3>
+    <p>Du weißt, wer es hat, wie oft es auftritt und wie sich die Leute heute behelfen.</p>
+    <p class="steps__no"><b>Nein:</b> noch keine Lösung aussuchen. Mit Nutzern reden oder die Idee parken.</p>
+  </li>
+  <li class="lw-card">
+    <h3 class="lw-card__title">＋ Braucht es dafür neue Software?</h3>
+    <p>Ein anderer Ablauf, eine Einstellung oder etwas Handarbeit reicht nicht aus.</p>
+    <p class="steps__no"><b>Nein:</b> zuerst die einfache Lösung ausprobieren.</p>
+  </li>
+  <li class="lw-card">
+    <h3 class="lw-card__title">Wer zahlt dafür, und warum?</h3>
+    <p>Du kannst es benennen. ＋ Bei internen Werkzeugen: Welche Kosten oder welches Risiko sinken?</p>
+    <p class="steps__no"><b>Nein:</b> streichen oder parken.</p>
+  </li>
+  <li class="lw-card">
+    <h3 class="lw-card__title">Hebt es dich von anderen ab?</h3>
+    <p>Es steckt Wissen drin, das nur du hast. Ein Konkurrent mit denselben Werkzeugen könnte es nicht nachbauen, und Kunden würden den Unterschied merken.</p>
+    <p class="steps__no"><b>Nein:</b> kaufen oder Open Source nehmen. Nur das selbst gestalten, was Kunden sehen.</p>
+  </li>
+  <li class="lw-card">
+    <h3 class="lw-card__title">Kannst du es auch im zweiten Jahr tragen?</h3>
+    <p>Die Pflichten unten sind machbar. ＋ Es gibt eine zuständige Person und ein Budget.</p>
+    <p class="steps__no"><b>Nein:</b> kleiner schneiden oder kaufen.</p>
+  </li>
+</ol>
+<div class="prose">
+<p><b>Fünfmal Ja:</b> selbst bauen und behalten.</p>
+<p><b>＋ Erst zerlegen, dann entscheiden.</b> Die meisten Features sind gemischt. Stell die Fragen 4 und 5 für jeden Teil einzeln. Oft kauft man die Basis und baut nur die eigenen Regeln darauf selbst.</p>
+<p><b>＋ Tempo ans Risiko anpassen.</b> Was sich leicht zurückdrehen lässt, kannst du heute entscheiden und klein testen. Bei Kundendaten, langen Verträgen, öffentlichen Schnittstellen und Preisen lohnt sich eine zweite Meinung.</p>
+
+<h2>Was nach dem Start bleibt</h2>
+<p>＋ Nicht zählen, sondern gewichten: Eine ernste Pflicht kann schwerer wiegen als fünf kleine. Welche würde am meisten wehtun?</p>
+<ul>
+  <li><b>Zugang:</b> Anmeldung, Rechte, Protokoll, wer was getan hat</li>
+  <li><b>Daten:</b> DSGVO, Speicherort, saubere Trennung der Kundendaten</li>
+  <li><b>Betrieb:</b> zugesagte Verfügbarkeit, zehnfache Nutzung, ＋ Supportfragen</li>
+  <li><b>Kosten:</b> Wartungsstunden und KI-Kosten pro Kunde, heute und bei dreifacher Nutzung</li>
+  <li><b>KI-Qualität:</b> neu testen nach jeder Änderung an Modell oder Prompt, falsche Antworten bearbeiten</li>
+</ul>
+
+<h2>＋ Wenn du kaufst</h2>
+<p>Auch Kaufen bringt Pflichten mit. Vor der Unterschrift klären:</p>
+<ul>
+  <li><b>Ausstieg:</b> Kommst du an deine Daten, und wie lange dauert ein Wechsel?</li>
+  <li><b>Preis:</b> Was kostet es bei dreifacher Nutzung?</li>
+  <li><b>Personenbezogene Daten:</b> Gibt es einen Vertrag zur Auftragsverarbeitung, welche Unterauftragnehmer sind beteiligt, und werden die Daten am Ende zurückgegeben oder gelöscht?</li>
+  <li><b>Passung:</b> Teste mit deinem schwierigsten echten Fall, nicht mit der Demo des Anbieters.</li>
+</ul>
+
+<h2>＋ Wenn du einen Prototyp baust</h2>
+<p>Ein Prototyp beantwortet eine Frage. Er ist nicht die erste Version des Produkts.</p>
+<ul>
+  <li>Schreib die eine Frage auf: Wollen die Leute das, kommen sie damit zurecht, können wir es bauen, oder lohnt es sich?</li>
+  <li>Leg ein Zeitlimit fest und ein Ergebnis, bei dem du aufhörst.</li>
+  <li>Am Ende steht immer eine Entscheidung: verwerfen, parken oder ein Ticket schreiben. Für das Ticket gelten wieder die fünf Fragen.</li>
+  <li>Etwas nur zum Lernen zu bauen ist völlig in Ordnung. Dann nenn es auch so.</li>
+</ul>
+
+<h2>Nein sagen</h2>
+<p>Das stärkste Argument ist, was du stattdessen machst. ＋ Drei Sätze zum Anpassen:</p>
+<ul>
+  <li><b>Problem noch unklar:</b> „Woran würden wir merken, dass das ein echtes Problem ist? Das prüfen wir zuerst.“</li>
+  <li><b>Nicht unsere Stärke:</b> „Bauen können wir das, aber dann pflegen wir es jahrelang. Die Zeit fehlt uns für Y.“</li>
+  <li><b>Nicht jetzt:</b> „Y ist wichtiger. Wenn sich X ändert, schauen wir es uns wieder an.“</li>
+</ul>
+
+<h2>＋ Notiz fürs Ticket</h2>
+<pre class="note-tpl">Feature:
+Problem und Beleg:
+Wer zahlt / was es spart:
+Entscheidung: bauen, kaufen,
+  streichen oder parken
+Das bauen wir selbst:
+Das kaufen wir:
+Schwerste Pflicht:
+Das machen wir stattdessen:
+Wir ändern die Meinung, wenn:
+Wieder prüfen am:</pre>
+
+<h2>＋ Beispiel</h2>
+<p><span class="placeholder">[Erfundenes Beispiel: durch die eigene Entscheidung zu Cryptic oder Ivory ersetzen]</span></p>
+<p>Ein KI-Assistent soll Kundenfragen zu Rechnungen beantworten.</p>
+<ol>
+  <li><b>Echtes Problem?</b> Ja, falls die Tickets es zeigen. Angenommen, Rechnungen sind ein häufiges Thema im Support.</li>
+  <li><b>Neue Software?</b> Zum Teil. Eine verständlichere Rechnung könnte viele Fragen vermeiden, also zuerst das testen.</li>
+  <li><b>Wer zahlt?</b> Es gibt weniger Tickets. Die Ersparnis mit den KI-Kosten pro Antwort vergleichen.</li>
+  <li><b>Hebt es ab?</b> Der Chat nicht. Die eigenen Rechnungsregeln und Sonderfälle schon.</li>
+  <li><b>Zweites Jahr?</b> Schwerste Pflicht: falsche Auskünfte über Geld.</li>
+</ol>
+<p><b>Entscheidung:</b> zuerst die Rechnung verbessern. Kommen die Fragen weiter, die Chat-Basis kaufen und die Rechnungsregeln und Testfragen selbst pflegen.</p>
+
+<h2>Quellen</h2>
+<ul>
+  <li><a href="https://go.thoughtspot.com/hubfs/PDF/ThoughtSpot-TSE-Deprioritization-Guide-ebook.pdf?hsLang=en" rel="noopener">ThoughtSpot: The Strategic “No”</a> (englisch): Grundlage für die Fragen 3 bis 5, die meisten Pflichten und das Nein-Sagen. ThoughtSpot verkauft selbst die Kauf-Variante, deshalb lese ich die Empfehlungen mit Abstand.</li>
+  <li><a href="https://svpg.com/product-risk-taxonomies" rel="noopener">Silicon Valley Product Group: Produktrisiken</a> (englisch): die vier Fragen an einen Prototyp</li>
+  <li><a href="https://fs.blog/reversible-irreversible-decisions/" rel="noopener">Farnam Street: umkehrbare Entscheidungen</a> (englisch): Tempo und Risiko</li>
+  <li><a href="https://gdpr-info.eu/art-28/" rel="noopener">DSGVO, Artikel 28</a> (englisch): Auftragsverarbeitung</li>
+</ul>
+</div>
+<p class="next-link"><a class="lw-btn btn-main" href="/kontakt/">Über eine Entscheidung reden</a></p>

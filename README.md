@@ -52,6 +52,7 @@ A page file looks like this:
 title: Projekte
 nav: projekte          (which menu item is active; leave out for none)
 description: Text for search engines.
+draft: true            (only on the test site; delete this line to publish)
 ---
 <h1 class="page-h1">...</h1>
 ```
