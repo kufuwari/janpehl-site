@@ -8,7 +8,8 @@ Run:  python3 build.py        (needs only Python 3.9+, no packages)
       python3 build.py --strict   also fails on open [PLACEHOLDER] text (used before deploy)
       python3 build.py --soon     "coming soon" site: start page from pages/_coming-soon.html,
                                   plus Impressum, Datenschutz and 404, no menu
-      python3 build.py --staging  test site: password protected, hidden from search engines
+      python3 build.py --staging  test site: password protected, hidden from search engines,
+                                  includes pages marked "draft: true"
 Look: python3 -m http.server -d dist 8000   then open http://localhost:8000
 """
 
@@ -149,6 +150,9 @@ def main() -> None:
         pages = [p for p in pages if p.stem in SOON_PAGES] + [PAGES / "_coming-soon.html"]
     for page in pages:
         meta, body = read_page(page)
+        if meta.get("draft") == "true" and not STAGING:
+            print("DRAFT ", page.name, "left out (only on the test site)")
+            continue
         target, url = out_path(page)
         if page.name == "_coming-soon.html":
             target, url = DIST / "index.html", "/"
